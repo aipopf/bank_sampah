@@ -3,7 +3,7 @@ import { ArrowLeft, Recycle, ShieldCheck } from "lucide-react";
 import LoginForm from "@/components/auth/LoginForm";
 
 export const metadata = {
-  title: "Masuk | Bank Sampah Digital",
+  title: "Masuk | USAMPAH",
 };
 
 export default function LoginPage() {
@@ -24,7 +24,7 @@ export default function LoginPage() {
             <Recycle aria-hidden="true" className="size-6" />
           </div>
           <p className="mt-6 text-sm font-semibold tracking-wide text-emerald-700">
-            BANK SAMPAH DIGITAL
+            USAMPAH
           </p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-emerald-950">
             Selamat datang

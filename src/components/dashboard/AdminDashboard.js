@@ -131,7 +131,7 @@ export default async function AdminDashboard() {
             <Recycle aria-hidden="true" className="size-5" />
           </span>
           <div className="leading-tight">
-            <p className="text-sm font-semibold text-emerald-950">Bank Sampah</p>
+            <p className="text-sm font-semibold text-emerald-950">USAMPAH</p>
             <p className="text-xs text-emerald-700">Digital</p>
           </div>
         </div>

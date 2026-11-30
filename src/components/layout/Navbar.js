@@ -17,7 +17,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-30 border-b border-emerald-950/5 bg-[#fbfcf9]/95 shadow-[0_8px_24px_-22px_rgba(6,78,59,0.5)] backdrop-blur-md">
       <Container className="flex min-h-[72px] flex-wrap items-center justify-between gap-x-5 gap-y-2 py-3">
         <Link
-          aria-label="Bank Sampah Digital, beranda"
+          aria-label="USAMPAH, beranda"
           className="flex shrink-0 items-center gap-2.5"
           href="/"
         >
@@ -26,10 +26,7 @@ export default function Navbar() {
           </span>
           <span className="leading-tight">
             <span className="block text-sm font-bold tracking-tight text-emerald-950">
-              Bank Sampah
-            </span>
-            <span className="block text-xs font-medium text-emerald-700">
-              Digital
+              USAMPAH
             </span>
           </span>
         </Link>

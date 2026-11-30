@@ -1,6 +1,6 @@
 # USAMPAH
 
-Fondasi aplikasi web Bank Sampah Digital menggunakan Next.js App Router,
+Fondasi aplikasi web USAMPAH menggunakan Next.js App Router,
 JavaScript, Tailwind CSS, React, dan Lucide React. Aplikasi mencakup halaman
 informasi, autentikasi Supabase, serta dashboard admin, nasabah, dan petugas.
 

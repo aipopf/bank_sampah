@@ -1,9 +1,9 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Bank Sampah Digital",
+  title: "USAMPAH",
   description:
-    "Mulai kebiasaan mengelola sampah dengan lebih bijak bersama Bank Sampah Digital.",
+    "Mulai kebiasaan mengelola sampah dengan lebih bijak bersama USAMPAH.",
 };
 
 export default function RootLayout({ children }) {

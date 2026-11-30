@@ -364,7 +364,7 @@ export default function TestSupabasePage() {
       <div className="mx-auto max-w-3xl">
         <header className="mb-8">
           <p className="text-sm font-semibold tracking-wide text-[#228B55]">
-            BANK SAMPAH DIGITAL
+            USAMPAH
           </p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
             Tes koneksi Supabase

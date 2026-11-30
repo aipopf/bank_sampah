@@ -3,7 +3,7 @@ import { ArrowLeft, Recycle, ShieldCheck } from "lucide-react";
 import SignUpForm from "@/components/auth/SignUpForm";
 
 export const metadata = {
-  title: "Daftar | Bank Sampah Digital",
+  title: "Daftar | USAMPAH",
 };
 
 export default function RegisterPage() {
@@ -24,13 +24,13 @@ export default function RegisterPage() {
             <Recycle aria-hidden="true" className="size-6" />
           </div>
           <p className="mt-6 text-sm font-semibold tracking-wide text-emerald-700">
-            BANK SAMPAH DIGITAL
+            USAMPAH
           </p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-emerald-950">
             Daftar menjadi nasabah
           </h1>
           <p className="mt-2 text-sm leading-6 text-slate-600">
-            Buat akun untuk mulai menggunakan layanan Bank Sampah Digital.
+            Buat akun untuk mulai menggunakan layanan USAMPAH.
           </p>
 
           <SignUpForm />

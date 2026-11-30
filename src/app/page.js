@@ -129,7 +129,7 @@ export default function Home() {
               </h2>
               <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
                 Mulai kebiasaan memilah sampah, setor, dan dapatkan manfaatnya
-                melalui layanan Bank Sampah kami.
+                melalui layanan USAMPAH kami.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
@@ -147,7 +147,7 @@ export default function Home() {
                 </a>
               </div>
               <p className="mt-4 text-xs leading-5 text-slate-500">
-                Isi formulir untuk membuat akun nasabah Bank Sampah Digital.
+                Isi formulir untuk membuat akun nasabah USAMPAH.
               </p>
             </ScrollReveal>
 

@@ -14,7 +14,7 @@ export default function Footer() {
             <span className="flex size-9 items-center justify-center rounded-xl bg-white/10">
               <Recycle aria-hidden="true" className="size-5 text-lime-200" />
             </span>
-            Bank Sampah Digital
+            USAMPAH
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-6 text-white/65">
             Langkah kecil untuk lingkungan yang lebih baik. Pilah hari ini,
@@ -50,7 +50,7 @@ export default function Footer() {
       </Container>
       <div className="border-t border-white/10">
         <Container className="flex flex-col gap-2 py-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
-          <span>Bank Sampah Digital</span>
+          <span>USAMPAH</span>
           <span>Bersama mengurangi sampah, merawat masa depan.</span>
         </Container>
       </div>

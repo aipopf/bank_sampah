@@ -26,7 +26,7 @@ export default function NotFound() {
         </Button>
         <p className="mt-8 text-sm text-slate-500">
           <Link className="underline decoration-emerald-700/40 underline-offset-4 hover:text-emerald-800" href="/">
-            Bank Sampah Digital
+            USAMPAH
           </Link>
         </p>
       </Container>

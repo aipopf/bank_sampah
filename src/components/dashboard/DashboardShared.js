@@ -34,9 +34,8 @@ export function DashboardFrame({ role, name, children }) {
             </span>
             <span>
               <span className="block text-sm font-bold text-emerald-950">
-                Bank Sampah
+                USAMPAH
               </span>
-              <span className="block text-xs text-emerald-700">Digital</span>
             </span>
           </Link>
           <LogoutButton />
