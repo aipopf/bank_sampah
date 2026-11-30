@@ -132,7 +132,6 @@ export default async function AdminDashboard() {
           </span>
           <div className="leading-tight">
             <p className="text-sm font-semibold text-emerald-950">USAMPAH</p>
-            <p className="text-xs text-emerald-700">Digital</p>
           </div>
         </div>
         <nav
