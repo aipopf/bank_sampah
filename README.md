@@ -1,4 +1,4 @@
-# Bank Sampah Digital
+# USAMPAH
 
 Fondasi aplikasi web Bank Sampah Digital menggunakan Next.js App Router,
 JavaScript, Tailwind CSS, React, dan Lucide React. Aplikasi mencakup halaman
