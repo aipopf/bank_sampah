@@ -40,6 +40,13 @@ function isCredentialError(error) {
   );
 }
 
+function isPermissionError(error) {
+  return (
+    error?.code === "42501" ||
+    /permission denied/i.test(error?.message ?? "")
+  );
+}
+
 function StatusCard({ icon: Icon, title, status, message }) {
   const statusStyles = {
     success: "border-emerald-200 bg-emerald-50 text-emerald-800",
@@ -148,7 +155,7 @@ export default function TestSupabasePage() {
       try {
         const { error } = await supabase
           .from("profiles")
-          .select("*", { head: true })
+          .select("id", { head: true })
           .limit(0);
 
         if (!active) {
@@ -189,6 +196,30 @@ export default function TestSupabasePage() {
               status: "info",
               message:
                 "Koneksi API tersedia, tetapi tabel belum dibuat atau belum ditemukan.",
+            },
+            credentials: {
+              status: "success",
+              message: "Kredensial diterima oleh REST API.",
+            },
+            network: {
+              status: "success",
+              message: "Supabase merespons permintaan.",
+            },
+          }));
+          return;
+        }
+
+        if (isPermissionError(error)) {
+          setStatuses((current) => ({
+            ...current,
+            api: {
+              status: "success",
+              message: "REST API berhasil merespons permintaan.",
+            },
+            table: {
+              status: "info",
+              message:
+                "Role anon tidak diizinkan membaca profiles; pembatasan ini diharapkan.",
             },
             credentials: {
               status: "success",

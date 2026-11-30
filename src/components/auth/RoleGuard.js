@@ -28,7 +28,7 @@ export default async function RoleGuard({ role }) {
 
   const { data: profile, error: profileError } = await supabase
     .from("profiles")
-    .select("id, nama, saldo")
+    .select("id, nama")
     .eq("id", user.id)
     .single();
 
@@ -37,8 +37,9 @@ export default async function RoleGuard({ role }) {
   }
 
   if (role === "nasabah") {
-    const [depositsResult, withdrawalsResult, wasteTypesResult] =
+    const [balanceResult, depositsResult, withdrawalsResult, wasteTypesResult] =
       await Promise.all([
+        supabase.rpc("saldo_tersedia"),
         supabase
           .from("setoran")
           .select("id, tanggal_setoran, total_berat, total_harga, status")
@@ -59,6 +60,7 @@ export default async function RoleGuard({ role }) {
       ]);
 
     const failedResult = [
+      balanceResult,
       depositsResult,
       withdrawalsResult,
       wasteTypesResult,
@@ -71,6 +73,7 @@ export default async function RoleGuard({ role }) {
     return (
       <NasabahDashboard
         profile={profile}
+        balance={balanceResult.data}
         deposits={depositsResult.data}
         withdrawals={withdrawalsResult.data}
         wasteTypes={wasteTypesResult.data}

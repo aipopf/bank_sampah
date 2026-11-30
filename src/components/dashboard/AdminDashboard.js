@@ -58,20 +58,30 @@ function Section({ id, title, note, children }) {
 
 export default async function AdminDashboard() {
   const supabase = await createClient();
-  const [nasabahRes, jenisRes, setoranRes, penarikanRes] = await Promise.all([
-    supabase.from("profiles").select("id, nama, saldo").eq("role", "nasabah").order("nama"),
+  const [nasabahRes, jenisRes, setoranRes, penarikanRes, saldoRes] = await Promise.all([
+    supabase.from("profiles").select("id, nama").eq("role", "nasabah").order("nama"),
     supabase.from("jenis_sampah").select("id, nama_sampah, harga_per_kg, satuan, is_active").order("nama_sampah"),
     supabase.from("setoran").select("nasabah_id, tanggal_setoran, total_berat, total_harga"),
     supabase
       .from("penarikan")
       .select("id, nasabah_id, jumlah, tanggal_penarikan, status")
       .order("tanggal_penarikan", { ascending: false }),
+    supabase.rpc("rekap_saldo_nasabah"),
   ]);
 
-  const failed = [nasabahRes, jenisRes, setoranRes, penarikanRes].find((r) => r.error);
+  const failed = [nasabahRes, jenisRes, setoranRes, penarikanRes, saldoRes].find((r) => r.error);
   if (failed) throw new Error(`Gagal memuat data dashboard: ${failed.error.message}`);
 
-  const nasabah = nasabahRes.data;
+  const balances = new Map(
+    saldoRes.data.map((entry) => [entry.nasabah_id, entry.saldo]),
+  );
+  const nasabah = nasabahRes.data.map((profile) => {
+    if (!balances.has(profile.id)) {
+      throw new Error(`Saldo nasabah ${profile.id} tidak tersedia.`);
+    }
+
+    return { ...profile, saldo: balances.get(profile.id) };
+  });
   const names = Object.fromEntries(nasabah.map((n) => [n.id, n.nama]));
   const beratPerNasabah = {};
   let totalBerat = 0;

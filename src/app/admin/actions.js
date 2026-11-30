@@ -4,10 +4,10 @@ import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
-async function save(query) {
+async function save(query, paths = ["/admin"]) {
   const { error } = await query;
   if (error) throw new Error(`Gagal menyimpan: ${error.message}`);
-  revalidatePath("/admin");
+  paths.forEach((path) => revalidatePath(path));
 }
 
 function toPrice(value) {
@@ -16,13 +16,27 @@ function toPrice(value) {
   return price;
 }
 
-// Menyetujui atau menolak penarikan. Nilai status disesuaikan dengan tabel Anda.
 export async function setWithdrawalStatus(formData) {
   await requireRole("admin");
   const status = formData.get("status");
-  if (!["disetujui", "ditolak"].includes(status)) throw new Error("Status tidak valid.");
+  const withdrawalId = Number(formData.get("id"));
+
+  if (!["disetujui", "ditolak"].includes(status)) {
+    throw new Error("Status tidak valid.");
+  }
+
+  if (!Number.isSafeInteger(withdrawalId) || withdrawalId <= 0) {
+    throw new Error("ID penarikan tidak valid.");
+  }
+
   const supabase = await createClient();
-  await save(supabase.from("penarikan").update({ status }).eq("id", formData.get("id")));
+  await save(
+    supabase.rpc("ubah_status_penarikan", {
+      p_penarikan_id: withdrawalId,
+      p_status: status,
+    }),
+    ["/admin", "/nasabah", "/petugas"],
+  );
 }
 
 export async function updatePrice(formData) {

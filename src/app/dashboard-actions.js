@@ -27,6 +27,7 @@ export async function withdrawalAction(_previousState, formData) {
   }
 
   revalidatePath("/nasabah");
+  revalidatePath("/admin");
   return { success: "Permintaan penarikan berhasil diajukan." };
 }
 
@@ -57,6 +58,8 @@ export async function recordDepositAction(_previousState, formData) {
   }
 
   revalidatePath("/petugas");
+  revalidatePath("/nasabah");
+  revalidatePath("/admin");
   return { success: "Setoran berhasil dicatat." };
 }
 
@@ -78,5 +81,6 @@ export async function markWithdrawalPaidAction(_previousState, formData) {
   }
 
   revalidatePath("/petugas");
+  revalidatePath("/nasabah");
   return { success: "Pembayaran berhasil dikonfirmasi." };
 }

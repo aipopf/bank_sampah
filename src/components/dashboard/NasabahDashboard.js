@@ -12,6 +12,7 @@ import { WithdrawalForm } from "@/components/dashboard/DashboardForms";
 
 export default function NasabahDashboard({
   profile,
+  balance,
   deposits,
   withdrawals,
   wasteTypes,
@@ -28,7 +29,7 @@ export default function NasabahDashboard({
           detail="Saldo tabungan tersedia"
           icon={Wallet}
           label="Saldo saya"
-          value={formatCurrency(profile.saldo)}
+          value={formatCurrency(balance)}
         />
         <MetricCard
           detail="Akumulasi dari riwayat setoran terbaru"
