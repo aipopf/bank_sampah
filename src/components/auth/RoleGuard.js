@@ -1,5 +1,6 @@
 import { requireRole } from "@/lib/auth";
 import DashboardHome from "@/components/dashboard/DashboardHome";
+import AdminDashboard from "@/components/dashboard/AdminDashboard";
 import NasabahDashboard from "@/components/dashboard/NasabahDashboard";
 import PetugasDashboard from "@/components/dashboard/PetugasDashboard";
 import { createClient } from "@/lib/supabase/server";
@@ -8,7 +9,7 @@ export default async function RoleGuard({ role }) {
   await requireRole(role);
 
   if (role === "admin") {
-    return <DashboardHome role={role} />;
+    return <AdminDashboard />;
   }
 
   const supabase = await createClient();
