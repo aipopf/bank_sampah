@@ -8,6 +8,7 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
+import Image from "next/image";
 import { addWasteType, setWithdrawalStatus, updateNasabah, updatePrice } from "@/app/admin/actions";
 import LogoutButton from "@/components/auth/LogoutButton";
 import { createClient } from "@/lib/supabase/server";
@@ -127,8 +128,15 @@ export default async function AdminDashboard() {
     <div className="flex-1 bg-[#f4f3e8] lg:grid lg:grid-cols-[17rem_1fr]">
       <aside className="border-b border-emerald-950/10 bg-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:border-r lg:border-b-0">
         <div className="flex items-center gap-3 px-5 py-5">
-          <span className="flex size-10 items-center justify-center rounded-xl bg-emerald-800 text-white">
-            <Recycle aria-hidden="true" className="size-5" />
+          <span className="relative block size-10 shrink-0 overflow-hidden rounded-xl">
+            <Image
+              alt=""
+              aria-hidden="true"
+              className="object-contain"
+              fill
+              sizes="40px"
+              src="/logo.png"
+            />
           </span>
           <div className="leading-tight">
             <p className="text-sm font-semibold text-emerald-950">USAMPAH</p>

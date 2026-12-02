@@ -4,6 +4,10 @@ export const metadata = {
   title: "USAMPAH",
   description:
     "Mulai kebiasaan mengelola sampah dengan lebih bijak bersama USAMPAH.",
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({ children }) {

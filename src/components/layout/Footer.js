@@ -1,4 +1,5 @@
-import { Clock3, MapPin, Recycle } from "lucide-react";
+import Image from "next/image";
+import { Clock3, MapPin } from "lucide-react";
 import Link from "next/link";
 import Container from "../ui/Container";
 
@@ -11,8 +12,15 @@ export default function Footer() {
             className="inline-flex items-center gap-2.5 text-base font-semibold"
             href="/"
           >
-            <span className="flex size-9 items-center justify-center rounded-xl bg-white/10">
-              <Recycle aria-hidden="true" className="size-5 text-lime-200" />
+            <span className="relative block size-9 shrink-0 overflow-hidden rounded-xl bg-white">
+              <Image
+                alt=""
+                aria-hidden="true"
+                className="object-contain"
+                fill
+                sizes="36px"
+                src="/logo.png"
+              />
             </span>
             USAMPAH
           </Link>

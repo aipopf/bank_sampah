@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowLeft, Recycle, ShieldCheck } from "lucide-react";
+import Image from "next/image";
+import { ArrowLeft, ShieldCheck } from "lucide-react";
 import LoginForm from "@/components/auth/LoginForm";
 
 export const metadata = {
@@ -20,8 +21,15 @@ export default function LoginPage() {
         </Link>
 
         <div className="rounded-3xl border border-emerald-950/10 bg-white p-6 shadow-[0_24px_80px_-40px_rgba(6,78,59,0.3)] sm:p-9">
-          <div className="flex size-12 items-center justify-center rounded-2xl bg-emerald-700 text-white">
-            <Recycle aria-hidden="true" className="size-6" />
+          <div className="relative size-12 overflow-hidden rounded-2xl">
+            <Image
+              alt=""
+              aria-hidden="true"
+              className="object-contain"
+              fill
+              sizes="48px"
+              src="/logo.png"
+            />
           </div>
           <p className="mt-6 text-sm font-semibold tracking-wide text-emerald-700">
             USAMPAH

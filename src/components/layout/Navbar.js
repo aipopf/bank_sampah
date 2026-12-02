@@ -1,4 +1,5 @@
-import { ArrowUpRight, Recycle } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Button from "../ui/Button";
 import Container from "../ui/Container";
@@ -21,8 +22,15 @@ export default function Navbar() {
           className="flex shrink-0 items-center gap-2.5"
           href="/"
         >
-          <span className="flex size-9 items-center justify-center rounded-xl bg-emerald-800 text-white">
-            <Recycle aria-hidden="true" className="size-[18px]" />
+          <span className="relative block size-9 shrink-0 overflow-hidden rounded-xl">
+            <Image
+              alt=""
+              aria-hidden="true"
+              className="object-contain"
+              fill
+              sizes="36px"
+              src="/logo.png"
+            />
           </span>
           <span className="leading-tight">
             <span className="block text-sm font-bold tracking-tight text-emerald-950">

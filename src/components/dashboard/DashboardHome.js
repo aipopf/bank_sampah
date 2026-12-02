@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, Recycle } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import LogoutButton from "@/components/auth/LogoutButton";
 
 const dashboardLabels = {
@@ -16,8 +17,15 @@ export default function DashboardHome({ role }) {
       <div className="mx-auto max-w-5xl">
         <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-emerald-950/10 bg-white px-5 py-4 shadow-sm sm:px-7">
           <Link className="flex items-center gap-3" href="/">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-emerald-700 text-white">
-              <Recycle aria-hidden="true" className="size-5" />
+            <span className="relative block size-10 shrink-0 overflow-hidden rounded-xl">
+              <Image
+                alt=""
+                aria-hidden="true"
+                className="object-contain"
+                fill
+                sizes="40px"
+                src="/logo.png"
+              />
             </span>
             <span>
               <span className="block text-sm font-bold text-emerald-950">
